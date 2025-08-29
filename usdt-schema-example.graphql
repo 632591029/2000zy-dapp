@@ -1,0 +1,18 @@
+# USDT Transfer Schema 示例
+type Transfer @entity {
+  id: ID!
+  from: Bytes! 
+  to: Bytes!
+  value: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+type User @entity {
+  id: Bytes!
+  transfersFrom: [Transfer!]! @derivedFrom(field: "from")
+  transfersTo: [Transfer!]! @derivedFrom(field: "to") 
+  totalSent: BigInt!
+  totalReceived: BigInt!
+}

@@ -1,0 +1,11 @@
+type DataStoredEvent @entity(immutable: true) {
+  id: ID!                          # 唯一标识符 (transaction hash + log index)
+  sender: Bytes!                   # 发送者地址
+  data: String!                    # 存储的数据内容
+  timestamp: BigInt!               # 区块时间戳
+  counter: BigInt!                 # 操作计数器
+  blockNumber: BigInt!             # 区块号
+  transactionHash: Bytes!          # 交易哈希
+  gasPrice: BigInt                 # Gas价格
+  gasUsed: BigInt                  # 消耗的Gas
+}

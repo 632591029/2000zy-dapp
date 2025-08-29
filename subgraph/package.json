@@ -1,0 +1,16 @@
+{
+  "name": "ydweb3subgraph",
+  "version": "1.0.0",
+  "description": "The Graph subgraph for SimpleStorage contract",
+  "scripts": {
+    "build": "graph build",
+    "codegen": "graph codegen",
+    "deploy": "graph deploy ydweb-3-subgraph",
+    "create-local": "graph create --node http://localhost:8020/ simple-storage-subgraph",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 simple-storage-subgraph"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.56.0",
+    "@graphprotocol/graph-ts": "^0.30.0"
+  }
+}

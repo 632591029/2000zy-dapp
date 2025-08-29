@@ -1,0 +1,24 @@
+specVersion: 0.0.4
+schema:
+  file: schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: SimpleStorage
+    network: sepolia
+    source:
+      address: "0xb6b9e954604db7939781458D006934D4038f3479"
+      abi: SimpleStorage
+      startBlock: 0
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - DataStoredEvent
+      abis:
+        - name: SimpleStorage
+          file: SimpleStorage/SimpleStorage.json
+      eventHandlers:
+        - event: DataStored(indexed address,string,uint256,uint256)
+          handler: handleDataStored
+      file: SimpleStorage/SimpleStorage.wasm

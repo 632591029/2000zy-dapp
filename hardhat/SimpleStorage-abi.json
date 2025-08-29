@@ -1,0 +1,7 @@
+[
+  "constructor()",
+  "event DataStored(address indexed,string,uint256,uint256)",
+  "function getCounter() view returns (uint256)",
+  "function getData() view returns (string)",
+  "function storeData(string)"
+]

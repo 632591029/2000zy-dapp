@@ -1,0 +1,26 @@
+# USDT Subgraph 配置示例
+specVersion: 0.0.4
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum/contract
+    name: USDT
+    network: sepolia  # 或 mainnet
+    source:
+      address: "0x7169D38820dfd117C3FA1f22a697dBA58d90BA06"  # USDT Sepolia 地址
+      abi: ERC20
+      startBlock: 4000000  # USDT 合约部署的区块
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.6
+      language: wasm/assemblyscript
+      entities:
+        - Transfer
+        - User
+      abis:
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,uint256)
+          handler: handleTransfer
+      file: ./src/mapping.ts
